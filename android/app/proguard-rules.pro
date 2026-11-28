@@ -40,6 +40,10 @@
 -keep class io.flutter.plugins.urllauncher.** { *; }
 -keep class io.flutter.plugins.sharedpreferences.** { *; }
 
+# PostHog SDK
+-keep class com.posthog.** { *; }
+-dontwarn com.posthog.**
+
 # Supabase and Postgrest / HTTP
 -dontwarn org.apache.http.**
 -dontwarn android.net.http.**

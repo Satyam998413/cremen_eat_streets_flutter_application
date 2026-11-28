@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:posthog_flutter/posthog_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/config/app_config.dart';
 import 'core/di/injection.dart';
@@ -105,6 +106,16 @@ Future<void> main() async {
     configureDependencies();
   } catch (e) {
     debugPrint('configureDependencies failed: $e');
+  }
+
+  // PostHog Analytics initialization
+  try {
+    final posthogConfig = PostHogConfig(AppConfig.posthogApiKey);
+    posthogConfig.host = AppConfig.posthogHost;
+    posthogConfig.captureApplicationLifecycleEvents = true;
+    await Posthog().setup(posthogConfig);
+  } catch (e) {
+    debugPrint('PostHog setup failed: $e');
   }
 
   runApp(const CremenKartApp());

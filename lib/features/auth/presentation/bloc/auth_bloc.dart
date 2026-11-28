@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:posthog_flutter/posthog_flutter.dart';
 import '../../../../core/error/result.dart';
 import '../../../../core/usecases/use_case.dart';
 import '../../../b2b/domain/usecases/resolve_account_role_usecase.dart';
@@ -216,9 +217,22 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   /// should never block an otherwise-working retail checkout.
   Future<void> _emitForProfile(CustomerProfile? profile, Emitter<AuthState> emit) async {
     if (profile == null) {
+      try {
+        unawaited(Posthog().reset());
+      } catch (_) {}
       emit(const AuthState.unauthenticated());
       return;
     }
+    try {
+      unawaited(Posthog().identify(
+        userId: profile.id,
+        userProperties: {
+          'email': profile.email,
+          'name': profile.fullName,
+          if (profile.mobileNumber != null) 'phone': profile.mobileNumber!,
+        },
+      ));
+    } catch (_) {}
     if (profile.needsProfileCompletion) {
       emit(AuthState.needsProfileCompletion(profile));
       return;

@@ -48,4 +48,15 @@ class AppConfig {
     'ADMOB_BANNER_AD_UNIT_ID_IOS',
     defaultValue: 'ca-app-pub-3940256099942544/2934735716',
   );
+
+  /// PostHog Analytics configuration
+  static const posthogApiKey = String.fromEnvironment(
+    'POSTHOG_API_KEY',
+    defaultValue: 'phc_wqFaf2Yd9knq9hXhk9gMSSqiqaURZhgAgwnRBwymava9',
+  );
+
+  static const posthogHost = String.fromEnvironment(
+    'POSTHOG_HOST',
+    defaultValue: 'https://eu.i.posthog.com',
+  );
 }

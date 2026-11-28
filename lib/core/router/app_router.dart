@@ -2,6 +2,7 @@ import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:posthog_flutter/posthog_flutter.dart';
 import '../../features/auth/domain/entities/account_role.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/auth/presentation/bloc/auth_state.dart';
@@ -69,6 +70,7 @@ CustomTransitionPage<void> _fadeThroughPage(GoRouterState state, Widget child) {
 GoRouter buildAppRouter(AuthBloc authBloc, CheckoutBloc Function() createCheckoutBloc) {
   return GoRouter(
     initialLocation: '/splash',
+    observers: [PosthogObserver()],
     refreshListenable: GoRouterRefreshStream(authBloc.stream),
     redirect: (context, state) => _redirect(authBloc.state, state),
     routes: [

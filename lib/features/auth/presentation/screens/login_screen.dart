@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/google_sign_in_button.dart';
 import '../bloc/auth_bloc.dart';
 import '../bloc/auth_event.dart';
 import '../bloc/auth_state.dart';
@@ -11,7 +12,7 @@ import 'forgot_password_screen.dart';
 import 'otp_screen.dart';
 import 'signup_screen.dart';
 
-/// Shown immediately after Splash — login is the app's front door, but
+/// Shown after Splash — login is the app's front door, but
 /// guest checkout is still a real, supported path (the backend allows it),
 /// so it stays reachable via "Continue as Guest" rather than being removed.
 class LoginScreen extends StatefulWidget {
@@ -21,15 +22,39 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends State<LoginScreen> with WidgetsBindingObserver {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // If the app was paused (e.g. while Google Sign-in web tab was open)
+      // and has now resumed, wait briefly for any deep link callback.
+      // If the bloc is still in loading after 1200ms, refresh session state
+      // so the user is never permanently stuck with disabled buttons.
+      Future.delayed(const Duration(milliseconds: 1200), () {
+        if (!mounted) return;
+        final authState = context.read<AuthBloc>().state;
+        if (authState is AuthLoading) {
+          context.read<AuthBloc>().add(const AuthEvent.sessionChecked());
+        }
+      });
+    }
   }
 
   @override
@@ -118,11 +143,31 @@ class _LoginScreenState extends State<LoginScreen> {
                       duration: 350.ms,
                       curve: Curves.easeOutCubic,
                     ),
-                const SizedBox(height: 24),
-                OutlinedButton.icon(
-                  onPressed: () => context.read<AuthBloc>().add(const AuthEvent.googleSignInRequested()),
-                  icon: const Icon(Icons.g_mobiledata, size: 28),
-                  label: const Text('Continue with Google'),
+                const SizedBox(height: 20),
+                Row(
+                  children: [
+                    const Expanded(child: Divider(color: Color(0xFFE2E8F0))),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      child: Text(
+                        'OR',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.grey.shade500,
+                          letterSpacing: 1.0,
+                        ),
+                      ),
+                    ),
+                    const Expanded(child: Divider(color: Color(0xFFE2E8F0))),
+                  ],
+                ).animate(delay: 310.ms).fadeIn(duration: 300.ms),
+                const SizedBox(height: 20),
+                BlocBuilder<AuthBloc, AuthState>(
+                  builder: (context, state) => GoogleSignInButton(
+                    isLoading: state is AuthLoading,
+                    onPressed: () => context.read<AuthBloc>().add(const AuthEvent.googleSignInRequested()),
+                  ),
                 ).animate(delay: 340.ms).fadeIn(duration: 350.ms).slideY(
                       begin: 0.2,
                       duration: 350.ms,
