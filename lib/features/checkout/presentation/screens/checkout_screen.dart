@@ -6,6 +6,7 @@ import 'package:razorpay_flutter/razorpay_flutter.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/error/result.dart';
 import '../../../../core/pricing/wholesale_fee_calculator.dart';
+import '../../../../core/services/ad_manager_service.dart';
 import '../../../../core/services/location_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -524,6 +525,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     // Order Tracking fetches it for itself by public_token, so there's
     // nothing to mirror locally here.
     context.read<CartBloc>().add(CartCleared());
+    AdManagerService.instance.onOrderPlaced(context);
     context.go('/orders/$publicToken');
   }
 }

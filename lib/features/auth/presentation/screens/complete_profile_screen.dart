@@ -78,12 +78,30 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   builder: (context, state) => AppButton(
                     label: 'Continue',
                     isLoading: state is AuthLoading,
-                    onPressed: () => context.read<AuthBloc>().add(
-                          AuthEvent.profileCompleted(
-                            _nameController.text.trim(),
-                            _mobileController.text.trim(),
-                          ),
-                        ),
+                    onPressed: () {
+                      final name = _nameController.text.trim();
+                      final rawMobile = _mobileController.text.trim();
+                      if (name.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Please enter your full name.')),
+                        );
+                        return;
+                      }
+                      final digitsOnly = rawMobile.replaceAll(RegExp(r'\D'), '');
+                      if (digitsOnly.length < 10) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Please enter a valid 10-digit mobile number.')),
+                        );
+                        return;
+                      }
+                      final normalizedMobile = rawMobile.startsWith('+')
+                          ? rawMobile
+                          : (digitsOnly.length == 10 ? '+91$digitsOnly' : '+$digitsOnly');
+
+                      context.read<AuthBloc>().add(
+                            AuthEvent.profileCompleted(name, normalizedMobile),
+                          );
+                    },
                   ),
                 ).animate(delay: 220.ms).fadeIn(duration: 350.ms).slideY(
                       begin: 0.2,

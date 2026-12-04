@@ -1,17 +1,16 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import '../config/app_config.dart';
+import '../services/ad_manager_service.dart';
 
 /// AdMob is Android/iOS-only — the plugin has no web or desktop
 /// implementation, so every other platform must render nothing.
 bool get _adsSupportedOnThisPlatform =>
-    !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+    !kIsWeb &&
+    (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS) &&
+    AdManagerService.instance.bannerEnabled;
 
-String get _bannerAdUnitId =>
-    defaultTargetPlatform == TargetPlatform.iOS
-        ? AppConfig.admobBannerAdUnitIdIOS
-        : AppConfig.admobBannerAdUnitIdAndroid;
+String get _bannerAdUnitId => AdManagerService.instance.bannerAdUnitId;
 
 /// A persistent, screen-width anchored adaptive banner ad.
 ///
@@ -78,6 +77,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   @override
   Widget build(BuildContext context) {
+    if (!AdManagerService.instance.bannerEnabled) return const SizedBox.shrink();
     final ad = _bannerAd;
     if (ad == null) return const SizedBox.shrink();
     return SafeArea(

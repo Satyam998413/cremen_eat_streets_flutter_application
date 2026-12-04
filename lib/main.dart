@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/config/app_config.dart';
 import 'core/di/injection.dart';
 import 'core/router/app_router.dart';
+import 'core/services/ad_manager_service.dart';
 import 'core/services/hive_storage_service.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
@@ -94,6 +95,7 @@ Future<void> main() async {
         maxAdContentRating: MaxAdContentRating.g,
       );
       await MobileAds.instance.updateRequestConfiguration(requestConfiguration);
+      await AdManagerService.instance.init();
     } catch (e) {
       debugPrint('MobileAds.instance.initialize failed: $e');
     }

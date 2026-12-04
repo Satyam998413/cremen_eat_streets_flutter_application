@@ -49,6 +49,17 @@ class AppConfig {
     defaultValue: 'ca-app-pub-3940256099942544/2934735716',
   );
 
+  /// AdMob interstitial (full-screen) ad unit IDs with 5-second skip countdown.
+  static const admobInterstitialAdUnitIdAndroid = String.fromEnvironment(
+    'ADMOB_INTERSTITIAL_AD_UNIT_ID_ANDROID',
+    defaultValue: 'ca-app-pub-3940256099942544/1033173712',
+  );
+
+  static const admobInterstitialAdUnitIdIOS = String.fromEnvironment(
+    'ADMOB_INTERSTITIAL_AD_UNIT_ID_IOS',
+    defaultValue: 'ca-app-pub-3940256099942544/4411468910',
+  );
+
   /// PostHog Analytics configuration
   static const posthogApiKey = String.fromEnvironment(
     'POSTHOG_API_KEY',

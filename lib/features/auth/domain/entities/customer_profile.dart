@@ -24,7 +24,12 @@ class CustomerProfile extends Equatable {
   /// Google sign-ins land without a verified mobile number — every other
   /// path (password, email OTP) already required one, so only this
   /// combination ever needs the Complete Profile gate.
-  bool get needsProfileCompletion => authProvider == 'google' && !mobileVerified;
+  /// If the user is new or has not completed their mobile number / name,
+  /// they must provide those details. If they already completed it, they
+  /// are routed directly to the home screen.
+  bool get needsProfileCompletion =>
+      authProvider == 'google' &&
+      (!mobileVerified || mobileNumber == null || mobileNumber!.trim().isEmpty || fullName.trim().isEmpty);
 
   CustomerProfile copyWith({
     String? fullName,

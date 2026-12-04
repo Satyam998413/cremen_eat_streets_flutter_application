@@ -9,6 +9,7 @@ import '../../features/cart/presentation/screens/cart_screen.dart';
 import '../../features/catalog/presentation/screens/home_screen.dart';
 import '../../features/orders/presentation/screens/order_history_screen.dart';
 import '../../features/profile/presentation/screens/account_screen.dart';
+import '../services/ad_manager_service.dart';
 import '../theme/app_colors.dart';
 import 'banner_ad_widget.dart';
 
@@ -34,6 +35,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
   void _onItemTapped(int index) {
     if (index == _selectedIndex) return;
     setState(() => _selectedIndex = index);
+    AdManagerService.instance.onTabSwitched(context, index);
   }
 
   // Smart bottom bar: slides out of the way while the user scrolls down through

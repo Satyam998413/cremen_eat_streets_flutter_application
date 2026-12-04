@@ -33,7 +33,9 @@ class AuthRepositoryImpl implements AuthRepository {
   CustomerProfile _profileFromAuthUser(User user) {
     return CustomerProfile(
       id: user.id,
-      fullName: (user.userMetadata?['full_name'] as String?) ?? '',
+      fullName: (user.userMetadata?['full_name'] as String?) ??
+          (user.userMetadata?['name'] as String?) ??
+          '',
       email: user.email ?? '',
       authProvider: (user.appMetadata['provider'] as String?) ?? 'password',
     );
@@ -48,8 +50,11 @@ class AuthRepositoryImpl implements AuthRepository {
         // sign-in). Create it now via the one RPC that's allowed to.
         try {
           final provider = (user.appMetadata['provider'] as String?) ?? 'password';
+          final name = (user.userMetadata?['full_name'] as String?) ??
+              (user.userMetadata?['name'] as String?) ??
+              '';
           await _remote.ensureCustomerProfile(
-            fullName: (user.userMetadata?['full_name'] as String?) ?? '',
+            fullName: name,
             email: user.email ?? '',
             authProvider: provider == 'google' ? 'google' : 'password',
           );
@@ -59,7 +64,9 @@ class AuthRepositoryImpl implements AuthRepository {
       if (row == null) return _profileFromAuthUser(user);
       return CustomerProfile(
         id: user.id,
-        fullName: row['full_name'] as String? ?? '',
+        fullName: (row['full_name'] as String?)?.isNotEmpty == true
+            ? row['full_name'] as String
+            : ((user.userMetadata?['full_name'] as String?) ?? (user.userMetadata?['name'] as String?) ?? ''),
         email: row['email'] as String? ?? user.email ?? '',
         authProvider: row['auth_provider'] as String? ?? 'password',
         mobileNumber: row['mobile_number'] as String?,
@@ -183,6 +190,12 @@ class AuthRepositoryImpl implements AuthRepository {
     final user = _remote.currentUser;
     if (user == null) return const Failed(AuthFailure('You are not signed in.'));
     try {
+      final provider = (user.appMetadata['provider'] as String?) ?? 'password';
+      await _remote.ensureCustomerProfile(
+        fullName: fullName,
+        email: user.email ?? '',
+        authProvider: provider == 'google' ? 'google' : 'password',
+      );
       await _remote.updateCustomerFullName(user.id, fullName);
       await _remote.verifyCustomerMobile(mobileNumber);
       return Success(await _loadProfile(user));

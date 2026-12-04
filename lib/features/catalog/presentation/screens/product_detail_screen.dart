@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/pricing/pricing_context.dart';
 import '../../../../core/pricing/pricing_resolver.dart';
+import '../../../../core/services/ad_manager_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/loading_skeleton.dart';
@@ -46,6 +47,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       _selectedVariantLabel = widget.product.variants.first.label;
     }
     _reviewsBloc = getIt<ReviewsBloc>()..add(ReviewsEvent.loadRequested(widget.product.id));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        AdManagerService.instance.onProductViewed(context);
+      }
+    });
   }
 
   @override
