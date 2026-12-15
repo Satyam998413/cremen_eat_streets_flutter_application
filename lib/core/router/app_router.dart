@@ -39,7 +39,7 @@ class ShellTab {
 const _alwaysPublicPaths = {'/splash', '/onboarding', '/reset-password'};
 
 /// Screens that make no sense once already logged in.
-const _authOnlyPaths = {'/login', '/login/otp', '/signup', '/forgot-password'};
+const _authOnlyPaths = {'/login', '/login/otp', '/signup', '/forgot-password', '/login-callback'};
 
 /// Screens that require a logged-in account. Unlike the retail catalog/cart/
 /// checkout paths (which deliberately support guest checkout), the B2B home
@@ -77,6 +77,11 @@ GoRouter buildAppRouter(AuthBloc authBloc, CheckoutBloc Function() createCheckou
       GoRoute(
         path: '/splash',
         name: 'splash',
+        builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: '/login-callback',
+        name: 'loginCallback',
         builder: (context, state) => const SplashScreen(),
       ),
       GoRoute(

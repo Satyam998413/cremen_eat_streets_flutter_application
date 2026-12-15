@@ -34,30 +34,26 @@ class AppConfig {
     defaultValue: 'https://cremen.in',
   );
 
-  /// AdMob banner ad unit IDs. These default to Google's public *test* units,
-  /// which always serve a "Test Ad" placeholder and are safe to ship in debug
-  /// builds. Override both with your real AdMob console IDs at release-build
-  /// time via --dart-define, e.g.
-  /// --dart-define=ADMOB_BANNER_AD_UNIT_ID_ANDROID=ca-app-pub-xxxx/yyyy
+  /// AdMob banner ad unit IDs (CremenKart). Override via --dart-define if needed.
   static const admobBannerAdUnitIdAndroid = String.fromEnvironment(
     'ADMOB_BANNER_AD_UNIT_ID_ANDROID',
-    defaultValue: 'ca-app-pub-3940256099942544/6300978111',
+    defaultValue: 'ca-app-pub-5886022879032493/2251934133',
   );
 
   static const admobBannerAdUnitIdIOS = String.fromEnvironment(
     'ADMOB_BANNER_AD_UNIT_ID_IOS',
-    defaultValue: 'ca-app-pub-3940256099942544/2934735716',
+    defaultValue: 'ca-app-pub-5886022879032493/1828941509',
   );
 
   /// AdMob interstitial (full-screen) ad unit IDs with 5-second skip countdown.
   static const admobInterstitialAdUnitIdAndroid = String.fromEnvironment(
     'ADMOB_INTERSTITIAL_AD_UNIT_ID_ANDROID',
-    defaultValue: 'ca-app-pub-3940256099942544/1033173712',
+    defaultValue: 'ca-app-pub-5886022879032493/7312689129',
   );
 
   static const admobInterstitialAdUnitIdIOS = String.fromEnvironment(
     'ADMOB_INTERSTITIAL_AD_UNIT_ID_IOS',
-    defaultValue: 'ca-app-pub-3940256099942544/4411468910',
+    defaultValue: 'ca-app-pub-5886022879032493/8697747978',
   );
 
   /// PostHog Analytics configuration
