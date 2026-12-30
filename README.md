@@ -1,2 +1,3 @@
-# cremen_eat_streets_flutter_application
-This is a store for my sho based on flutter android and IOS both
+# CremenKart (`cremen_eatstreet_shop_application`)
+
+Authentic Surat Street Food & Packaged Snacks — Flutter mobile app for **CREMEN ENTERPRISES** (`https://cremen.in`).
