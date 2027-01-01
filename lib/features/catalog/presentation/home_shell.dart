@@ -51,13 +51,21 @@ class _HomeShellState extends State<HomeShell> {
       bottomNavigationBar: BlocBuilder<CartCubit, CartState>(
         builder: (context, cartState) {
           final count = cartState.totalItems;
+          final isDark = Theme.of(context).brightness == Brightness.dark;
           return Container(
-            decoration: const BoxDecoration(
-              border: Border(top: BorderSide(color: AppColors.border)),
+            decoration: BoxDecoration(
+              border: Border(
+                top: BorderSide(
+                  color: isDark ? AppColors.darkBorder : AppColors.border,
+                ),
+              ),
             ),
             child: NavigationBar(
-              backgroundColor: AppColors.cardWhite,
-              indicatorColor: AppColors.primarySoft,
+              backgroundColor:
+                  isDark ? AppColors.darkCard : AppColors.cardWhite,
+              indicatorColor: isDark
+                  ? AppColors.primary.withValues(alpha: 0.22)
+                  : AppColors.primarySoft,
               selectedIndex: _index,
               onDestinationSelected: _switchTab,
               destinations: [

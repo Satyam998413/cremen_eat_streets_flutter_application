@@ -214,7 +214,7 @@ class AuthCubit extends Cubit<AuthState> {
             sb.Supabase.instance.client.auth.currentSession?.accessToken;
         final apiRes =
             await Dio(BaseOptions(baseUrl: AppConfig.apiBaseUrl)).post<Map<String, dynamic>>(
-          '/api/auth/mobile-google',
+          '/api/auth/mobile-google/',
           options: Options(
             headers: token != null ? {'Authorization': 'Bearer $token'} : null,
           ),

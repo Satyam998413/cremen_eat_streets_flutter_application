@@ -67,7 +67,7 @@ class CheckoutApiService {
   }) async {
     try {
       final response = await _dio.post<Map<String, dynamic>>(
-        '/api/checkout/create-order',
+        '/api/checkout/create-order/',
         options: Options(headers: _authHeaders()),
         data: {
           'items': items
@@ -108,7 +108,7 @@ class CheckoutApiService {
   }) async {
     try {
       final response = await _dio.post<Map<String, dynamic>>(
-        '/api/checkout/verify',
+        '/api/checkout/verify/',
         options: Options(headers: _authHeaders()),
         data: {
           'orderId': orderId,

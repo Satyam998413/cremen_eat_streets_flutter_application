@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/theme_cubit.dart';
 import '../../auth/presentation/auth_cubit.dart';
 import '../../catalog/presentation/catalog_cubit.dart';
+import 'edit_profile_screen.dart';
+import 'profile_cubit.dart';
 
 class AccountTab extends StatelessWidget {
   const AccountTab({super.key});
@@ -11,6 +14,8 @@ class AccountTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final brand = context.select((CatalogCubit c) => c.state.brand);
+    final profile = context.select((ProfileCubit c) => c.state.profile);
+    final isDark = context.select((ThemeCubit c) => c.state == ThemeMode.dark);
 
     return Scaffold(
       appBar: AppBar(
@@ -22,6 +27,9 @@ class AccountTab extends StatelessWidget {
       body: BlocBuilder<AuthCubit, AuthState>(
         builder: (context, authState) {
           final user = authState is AuthAuthenticated ? authState.user : null;
+          final displayName = profile.fullName.isNotEmpty
+              ? profile.fullName
+              : (user?.fullName ?? 'Guest Foodie');
 
           return ListView(
             padding: const EdgeInsets.all(16),
@@ -41,8 +49,8 @@ class AccountTab extends StatelessWidget {
                         child: (user?.avatarUrl == null ||
                                 user!.avatarUrl!.isEmpty)
                             ? Text(
-                                (user?.fullName.isNotEmpty ?? false)
-                                    ? user!.fullName[0].toUpperCase()
+                                displayName.isNotEmpty
+                                    ? displayName[0].toUpperCase()
                                     : 'C',
                                 style: const TextStyle(
                                   color: AppColors.primary,
@@ -58,7 +66,7 @@ class AccountTab extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              user?.fullName ?? 'Guest Foodie',
+                              displayName,
                               style: const TextStyle(
                                 fontWeight: FontWeight.w800,
                                 fontSize: 16,
@@ -68,9 +76,11 @@ class AccountTab extends StatelessWidget {
                               (user?.email.isNotEmpty ?? false)
                                   ? user!.email
                                   : 'Sign in with Google to sync orders',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12.5,
-                                color: AppColors.textMuted,
+                                color: isDark
+                                    ? AppColors.darkMuted
+                                    : AppColors.textMuted,
                               ),
                             ),
                           ],
@@ -78,6 +88,53 @@ class AccountTab extends StatelessWidget {
                       ),
                     ],
                   ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Card(
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: const Icon(Icons.edit_location_alt_rounded),
+                      title: const Text(
+                        'Edit Profile & Delivery Address',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      subtitle: Text(
+                        profile.hasAddress
+                            ? '${profile.addressLine1}, ${profile.city} ${profile.pincode}'
+                            : 'Set your name, address, pincode & GPS location',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const EditProfileScreen(),
+                        ),
+                      ),
+                    ),
+                    const Divider(height: 1),
+                    SwitchListTile(
+                      secondary: Icon(
+                        isDark
+                            ? Icons.dark_mode_rounded
+                            : Icons.light_mode_rounded,
+                      ),
+                      title: const Text(
+                        'Dark Mode',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      subtitle: Text(
+                        isDark ? 'Warm espresso dark theme' : 'Clean cream light theme',
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                      value: isDark,
+                      onChanged: (v) =>
+                          context.read<ThemeCubit>().toggleTheme(v),
+                    ),
+                  ],
                 ),
               ),
               if (brand.whatsappNumber != null &&

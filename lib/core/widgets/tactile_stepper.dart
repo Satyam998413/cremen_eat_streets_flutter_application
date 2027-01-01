@@ -30,15 +30,18 @@ class TactileStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final btnSize = compact ? 30.0 : 36.0;
     final iconSize = compact ? 16.0 : 18.0;
 
     return Container(
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: AppColors.creamBg,
+        color: isDark ? AppColors.darkBg : AppColors.creamBg,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(
+          color: isDark ? AppColors.darkBorder : AppColors.border,
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -61,7 +64,7 @@ class TactileStepper extends StatelessWidget {
                 style: TextStyle(
                   fontSize: compact ? 13 : 15,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.textDark,
+                  color: isDark ? AppColors.darkText : AppColors.textDark,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
@@ -97,8 +100,11 @@ class _StepperButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Material(
-      color: enabled ? AppColors.cardWhite : Colors.transparent,
+      color: enabled
+          ? (isDark ? AppColors.darkCard : AppColors.cardWhite)
+          : Colors.transparent,
       shape: const CircleBorder(),
       child: InkWell(
         customBorder: const CircleBorder(),

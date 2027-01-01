@@ -9,6 +9,7 @@ import '../../auth/presentation/auth_cubit.dart';
 import '../../cart/presentation/cart_cubit.dart';
 import '../../catalog/presentation/catalog_cubit.dart';
 import '../../orders/presentation/orders_cubit.dart';
+import '../../profile/presentation/profile_cubit.dart';
 
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});
@@ -47,6 +48,26 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     if (authState is AuthAuthenticated && !authState.user.isGuest) {
       _nameCtrl.text = authState.user.fullName;
       _emailCtrl.text = authState.user.email;
+    }
+
+    final savedProfile = context.read<ProfileCubit>().state.profile;
+    if (savedProfile.fullName.isNotEmpty) {
+      _nameCtrl.text = savedProfile.fullName;
+    }
+    if (savedProfile.phone.isNotEmpty) {
+      _phoneCtrl.text = savedProfile.phone;
+    }
+    if (savedProfile.addressLine1.isNotEmpty) {
+      _line1Ctrl.text = savedProfile.addressLine1;
+    }
+    if (savedProfile.city.isNotEmpty) {
+      _cityCtrl.text = savedProfile.city;
+    }
+    if (savedProfile.stateName.isNotEmpty) {
+      _stateCtrl.text = savedProfile.stateName;
+    }
+    if (savedProfile.pincode.isNotEmpty) {
+      _pincodeCtrl.text = savedProfile.pincode;
     }
 
     final hasShippable = context.read<CartCubit>().state.hasShippableItem;
