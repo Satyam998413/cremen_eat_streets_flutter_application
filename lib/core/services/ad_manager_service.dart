@@ -114,17 +114,21 @@ class AdManagerService {
     );
   }
 
-  void maybeShowInterstitial() {
-    if (!interstitialEnabled) return;
-    if (_adsShownThisSession >= _maxAdsPerSession) return;
+  void maybeShowInterstitial({VoidCallback? onComplete}) {
+    if (!interstitialEnabled || _adsShownThisSession >= _maxAdsPerSession) {
+      onComplete?.call();
+      return;
+    }
     if (_lastAdShownTime != null &&
         DateTime.now().difference(_lastAdShownTime!).inSeconds <
             _interstitialIntervalSeconds) {
+      onComplete?.call();
       return;
     }
     final ad = _interstitialAd;
     if (ad == null) {
       _loadInterstitial();
+      onComplete?.call();
       return;
     }
     ad.fullScreenContentCallback = FullScreenContentCallback(
@@ -132,11 +136,13 @@ class AdManagerService {
         ad.dispose();
         _interstitialAd = null;
         _loadInterstitial();
+        onComplete?.call();
       },
       onAdFailedToShowFullScreenContent: (ad, _) {
         ad.dispose();
         _interstitialAd = null;
         _loadInterstitial();
+        onComplete?.call();
       },
     );
     _adsShownThisSession++;

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../core/services/ad_manager_service.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../cart/presentation/cart_cubit.dart';
 import '../../cart/presentation/cart_tab.dart';
 import '../../orders/presentation/orders_tab.dart';
@@ -31,15 +34,33 @@ class _HomeShellState extends State<HomeShell> {
       const AccountTab(),
     ];
 
-    return Scaffold(
-      body: IndexedStack(index: _index, children: tabs),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        if (_index != 0) {
+          _switchTab(0);
+          return;
+        }
+        AdManagerService.instance.maybeShowInterstitial(
+          onComplete: () => SystemNavigator.pop(),
+        );
+      },
+      child: Scaffold(
+        body: IndexedStack(index: _index, children: tabs),
       bottomNavigationBar: BlocBuilder<CartCubit, CartState>(
         builder: (context, cartState) {
           final count = cartState.totalItems;
-          return NavigationBar(
-            selectedIndex: _index,
-            onDestinationSelected: _switchTab,
-            destinations: [
+          return Container(
+            decoration: const BoxDecoration(
+              border: Border(top: BorderSide(color: AppColors.border)),
+            ),
+            child: NavigationBar(
+              backgroundColor: AppColors.cardWhite,
+              indicatorColor: AppColors.primarySoft,
+              selectedIndex: _index,
+              onDestinationSelected: _switchTab,
+              destinations: [
               const NavigationDestination(
                 icon: Icon(Icons.home_outlined),
                 selectedIcon: Icon(Icons.home_rounded),
@@ -74,9 +95,11 @@ class _HomeShellState extends State<HomeShell> {
                 label: 'Account',
               ),
             ],
+            ),
           );
         },
       ),
+    ),
     );
   }
 }

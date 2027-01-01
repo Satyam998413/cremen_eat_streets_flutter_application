@@ -78,7 +78,7 @@ class ProductMedia extends Equatable {
       return storagePath;
     }
     final clean = storagePath.replaceFirst(RegExp(r'^/+'), '');
-    return '${AppConfig.supabaseUrl}/storage/v1/object/public/cremen-media/$clean';
+    return '${AppConfig.supabaseUrl}/storage/v1/object/public/cremen_media/$clean';
   }
 
   factory ProductMedia.fromJson(Map<String, dynamic> json) {

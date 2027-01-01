@@ -46,7 +46,12 @@ class CremenKartApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         navigatorObservers: observer != null ? [observer] : const [],
-        home: BlocBuilder<AuthCubit, AuthState>(
+        home: BlocConsumer<AuthCubit, AuthState>(
+          listener: (context, state) {
+            if (state is AuthAuthenticated && !state.user.isGuest) {
+              context.read<OrdersCubit>().loadMyOrders();
+            }
+          },
           builder: (context, state) {
             if (state is AuthInitial || state is AuthLoading) {
               return const Scaffold(

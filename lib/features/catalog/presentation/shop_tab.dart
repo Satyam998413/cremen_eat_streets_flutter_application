@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/models/product.dart';
-import '../../../core/services/ad_manager_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/pricing_gst_cart.dart';
 import '../../../core/widgets/product_image.dart';
@@ -101,7 +100,6 @@ class ShopTab extends StatelessWidget {
                                 _ShopGridCard(product: items[idx]),
                           ),
               ),
-              const CremenBannerAd(),
             ],
           );
         },

@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/models/brand_settings.dart';
 import '../../../core/models/product.dart';
+import '../../../core/models/reel.dart';
 import '../../../core/models/store_marketplace_link.dart';
 import '../../../core/services/supabase_service.dart';
 
@@ -10,6 +11,7 @@ class CatalogState extends Equatable {
     this.isLoading = false,
     this.brand = const BrandSettings(),
     this.products = const [],
+    this.reels = const [],
     this.marketplaceLinks = const [],
     this.selectedType,
     this.searchQuery = '',
@@ -21,6 +23,7 @@ class CatalogState extends Equatable {
   final bool isLoading;
   final BrandSettings brand;
   final List<Product> products;
+  final List<ReelModel> reels;
   final List<StoreMarketplaceLink> marketplaceLinks;
   final ProductType? selectedType;
   final String searchQuery;
@@ -47,6 +50,7 @@ class CatalogState extends Equatable {
     bool? isLoading,
     BrandSettings? brand,
     List<Product>? products,
+    List<ReelModel>? reels,
     List<StoreMarketplaceLink>? marketplaceLinks,
     ProductType? Function()? selectedType,
     String? searchQuery,
@@ -58,6 +62,7 @@ class CatalogState extends Equatable {
       isLoading: isLoading ?? this.isLoading,
       brand: brand ?? this.brand,
       products: products ?? this.products,
+      reels: reels ?? this.reels,
       marketplaceLinks: marketplaceLinks ?? this.marketplaceLinks,
       selectedType: selectedType != null ? selectedType() : this.selectedType,
       searchQuery: searchQuery ?? this.searchQuery,
@@ -72,6 +77,7 @@ class CatalogState extends Equatable {
         isLoading,
         brand,
         products,
+        reels,
         marketplaceLinks,
         selectedType,
         searchQuery,
@@ -91,6 +97,7 @@ class CatalogCubit extends Cubit<CatalogState> {
         SupabaseService.instance.fetchBrandSettings(),
         SupabaseService.instance.fetchActiveProducts(),
         SupabaseService.instance.fetchStoreMarketplaceLinks(),
+        SupabaseService.instance.fetchActiveReels(),
       ]);
       emit(
         state.copyWith(
@@ -98,6 +105,7 @@ class CatalogCubit extends Cubit<CatalogState> {
           brand: results[0] as BrandSettings,
           products: results[1] as List<Product>,
           marketplaceLinks: results[2] as List<StoreMarketplaceLink>,
+          reels: results[3] as List<ReelModel>,
         ),
       );
     } catch (e) {

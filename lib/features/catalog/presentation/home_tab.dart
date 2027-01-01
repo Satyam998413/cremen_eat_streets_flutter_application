@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/models/product.dart';
-import '../../../core/services/ad_manager_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/pricing_gst_cart.dart';
 import '../../../core/widgets/product_image.dart';
@@ -10,6 +9,7 @@ import '../../../core/widgets/shimmer_cards.dart';
 import '../../cart/presentation/cart_cubit.dart';
 import 'catalog_cubit.dart';
 import 'product_detail_screen.dart';
+import 'widgets/reels_strip.dart';
 
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key, required this.onExploreShop});
@@ -72,6 +72,7 @@ class HomeTab extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
               children: [
+                ReelsStrip(reels: state.reels),
                 _HeroBanner(
                   slogan: state.brand.slogan,
                   onExploreShop: onExploreShop,
@@ -153,11 +154,7 @@ class HomeTab extends StatelessWidget {
                     }).toList(),
                   ),
                 ],
-                const SizedBox(height: 22),
-                const Center(child: CremenBannerAd()),
-                const SizedBox(height: 18),
-                _TrustFooter(brand: state.brand),
-              ],
+                ],
             ),
           );
         },
@@ -451,47 +448,6 @@ class _FeaturedCard extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _TrustFooter extends StatelessWidget {
-  const _TrustFooter({required this.brand});
-  final dynamic brand;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.cardWhite,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Row(
-        children: [
-          Image.asset('assets/images/logo/fssai_logo.png', height: 28),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'FSSAI Lic: ${brand.fssaiNumber}',
-                  style: const TextStyle(
-                      fontSize: 12, fontWeight: FontWeight.w700),
-                ),
-                Text(
-                  '${brand.company} • GSTIN ${brand.gstNumber}',
-                  style: const TextStyle(
-                      fontSize: 11, color: AppColors.textMuted),
-                ),
-              ],
-            ),
-          ),
-          Image.asset('assets/images/tm_badge.png', height: 28),
-        ],
       ),
     );
   }

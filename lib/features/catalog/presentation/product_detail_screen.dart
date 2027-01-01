@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/models/product.dart';
-import '../../../core/services/ad_manager_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/pricing_gst_cart.dart';
 import '../../../core/widgets/product_image.dart';
@@ -28,7 +27,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     if (widget.product.variants.isNotEmpty) {
       _selectedVariant = widget.product.variants.first.label;
     }
-    AdManagerService.instance.maybeShowInterstitial();
   }
 
   @override

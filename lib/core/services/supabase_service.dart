@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/brand_settings.dart';
 import '../models/order.dart';
 import '../models/product.dart';
+import '../models/reel.dart';
 import '../models/store_marketplace_link.dart';
 
 class UserChannelRole {
@@ -62,6 +63,24 @@ class SupabaseService {
           .toList();
     } catch (e) {
       debugPrint('fetchStoreMarketplaceLinks skipped: $e');
+      return const [];
+    }
+  }
+
+  Future<List<ReelModel>> fetchActiveReels() async {
+    try {
+      final data = await _client
+          .from('reels')
+          .select('*')
+          .eq('is_active', true)
+          .order('created_at', ascending: false)
+          .limit(20);
+      return (data as List<dynamic>)
+          .whereType<Map<String, dynamic>>()
+          .map(ReelModel.fromJson)
+          .toList();
+    } catch (e) {
+      debugPrint('fetchActiveReels skipped: $e');
       return const [];
     }
   }
